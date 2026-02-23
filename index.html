@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog Clock on EC2</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕐</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .clock {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #333;
+            border-radius: 50%;
+            position: relative;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            background: #333;
+            border-radius: 2px;
+            transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+        }
+
+        .hour {
+            width: 4px;
+            height: 50px;
+            margin-left: -2px;
+        }
+
+        .minute {
+            width: 2px;
+            height: 70px;
+            margin-left: -1px;
+        }
+
+        .second {
+            width: 1px;
+            height: 80px;
+            margin-left: -0.5px;
+            background: #e74c3c;
+            transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+        }
+
+        .center {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .mark {
+            position: absolute;
+            width: 2px;
+            height: 8px;
+            background: #999;
+            left: 50%;
+            margin-left: -1px;
+            transform-origin: center 100px;
+        }
+
+        .mark:nth-child(1) { transform: rotate(0deg); }
+        .mark:nth-child(2) { transform: rotate(30deg); }
+        .mark:nth-child(3) { transform: rotate(60deg); }
+        .mark:nth-child(4) { transform: rotate(90deg); }
+        .mark:nth-child(5) { transform: rotate(120deg); }
+        .mark:nth-child(6) { transform: rotate(150deg); }
+        .mark:nth-child(7) { transform: rotate(180deg); }
+        .mark:nth-child(8) { transform: rotate(210deg); }
+        .mark:nth-child(9) { transform: rotate(240deg); }
+        .mark:nth-child(10) { transform: rotate(270deg); }
+        .mark:nth-child(11) { transform: rotate(300deg); }
+        .mark:nth-child(12) { transform: rotate(330deg); }
+    </style>
+</head>
+<body>
+    <h1>Analog Clock on EC2</h1>
+    
+    <div class="clock">
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="mark"></div>
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+        <div class="center"></div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const milliseconds = now.getMilliseconds();
+            
+            const hourDeg = (hours * 30) + (minutes * 0.5);
+            const minuteDeg = (minutes * 6) + (seconds * 0.1);
+            const secondDeg = (seconds * 6) + (milliseconds * 0.006);
+            
+            document.getElementById('hour').style.transform = `rotate(${hourDeg}deg)`;
+            document.getElementById('minute').style.transform = `rotate(${minuteDeg}deg)`;
+            document.getElementById('second').style.transform = `rotate(${secondDeg}deg)`;
+        }
+        
+        updateClock();
+        setInterval(updateClock, 50);
+    </script>
+</body>
+</html>
