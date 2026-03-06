@@ -1,6 +1,6 @@
 # Analog Clock on AWS EC2
 
-A simple **Analog Clock Web Application** deployed on an **AWS EC2 instance** using **Apache (httpd)**.
+A simple **Analog Clock Website** deployed on an **AWS EC2 instance** using **Apache (httpd)**.
 
 This project demonstrates fundamental cloud and server deployment skills including EC2 provisioning, security group configuration, Apache setup, and secure file transfer using SCP.
 
@@ -8,7 +8,7 @@ This project demonstrates fundamental cloud and server deployment skills includi
 
 ## 📌 Project Description
 
-The application is a lightweight static web app that displays a real-time analog clock built with **HTML, CSS, and JavaScript**.
+The application is a lightweight static website that displays a real-time analog clock built with **HTML, CSS, and JavaScript**.
 
 The app is hosted on an **Amazon EC2 instance running Amazon Linux 2023**, configured with the **Apache web server**.
 
@@ -25,7 +25,7 @@ The app is hosted on an **Amazon EC2 instance running Amazon Linux 2023**, confi
 
 ## 🏗️ Architecture
 
-Browser → EC2 Instance → Apache Web Server → Analog Clock App
+Browser → EC2 Instance → Apache Web Server → Analog Clock Website
 
 ---
 
@@ -82,7 +82,7 @@ sudo mv ~/index.html /var/www/html/
 - Connected to the EC2 instance using PowerShell (SSH)  
 - Installed and configured Apache (httpd) web server  
 - Uploaded website files securely using SCP  
-- Hosted and verified the static web application  
+- Hosted and verified the static website  
 
 ---
 
